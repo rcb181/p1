@@ -1,0 +1,26 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+from sklearn.datasets import fetch_california_housing
+
+df = fetch_california_housing(as_frame=True).frame
+
+df.hist(figsize=(12, 8), bins=30)
+plt.show()
+
+for col in df.columns:
+    sns.boxplot(y=df[col])
+    plt.title(f"Boxplot of {col}")
+    plt.show()
+
+for col in df.columns:
+  q1, q3 = df[col].quantile([0.25, 0.75])
+  iqr = q3 - q1
+  outliers = (
+      (df[col] < q1 - 1.5 * iqr) |
+      (df[col] > q3 + 1.5 * iqr)
+  ).sum()
+  print(f"{col}")
+  print(f"Mean = {df[col].mean():.2f}")
+  print(f"Median = {df[col].median():.2f}")
+  print(f"Outliers = {outliers}\n")
